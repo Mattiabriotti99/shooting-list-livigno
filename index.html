@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIG ONE OUTDOOR — Shooting List Livigno</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f0; color: #1a1a1a; min-height: 100vh; }
+
+.header { background: #1a1a1a; color: white; padding: 20px 16px 14px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+.header-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+.brand { font-size: 10px; letter-spacing: 2px; opacity: 0.5; text-transform: uppercase; }
+.title { font-size: 19px; font-weight: 700; }
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: 4px; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.sync-label { font-size: 11px; opacity: 0.6; }
+.progress-wrap { background: rgba(255,255,255,0.15); border-radius: 20px; height: 6px; overflow: hidden; margin-bottom: 5px; }
+.progress-fill { height: 100%; background: #22c55e; border-radius: 20px; transition: width 0.4s; }
+.progress-text { font-size: 12px; opacity: 0.7; }
+
+.content { padding: 12px 12px 40px; max-width: 700px; margin: 0 auto; }
+
+.stats-bar { display: flex; gap: 8px; padding: 14px 0 4px; }
+.stat-box { flex: 1; background: white; border-radius: 12px; padding: 10px 10px 8px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+.stat-num { font-size: 22px; font-weight: 800; color: #1a1a1a; }
+.stat-label { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+.section-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #888; margin: 20px 0 8px 4px; }
+
+.product-card { background: white; border-radius: 14px; margin-bottom: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.product-header { display: flex; align-items: center; gap: 12px; padding: 14px 14px 12px; border-bottom: 1px solid #f0f0f0; cursor: pointer; user-select: none; }
+.product-avatar { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; letter-spacing: -0.5px; }
+.new-coll .product-avatar { background: #fef3c7; color: #92400e; }
+.helio .product-avatar    { background: #dbeafe; color: #1e40af; }
+.cap .product-avatar      { background: #f0fdf4; color: #166534; }
+.occhiali .product-avatar { background: #fdf4ff; color: #7e22ce; }
+.accessori .product-avatar{ background: #fff7ed; color: #9a3412; }
+.hero .product-avatar     { background: #f0fdf4; color: #166534; }
+.product-info { flex: 1; min-width: 0; }
+.product-name { font-size: 14px; font-weight: 700; line-height: 1.2; }
+.product-sub  { font-size: 11.5px; color: #888; margin-top: 2px; }
+.product-counter { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 20px; background: #f3f4f6; color: #374151; flex-shrink: 0; transition: all 0.2s; }
+.product-counter.all-done { background: #dcfce7; color: #166534; }
+.chevron { font-size: 11px; color: #ccc; margin-left: 2px; flex-shrink: 0; transition: transform 0.2s; }
+.collapsed .chevron { transform: rotate(-90deg); }
+
+.shots-list { padding: 4px 0 8px; }
+.shots-list.hidden { display: none; }
+
+.shot-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 14px; cursor: pointer; transition: background 0.15s; }
+.shot-item:hover { background: #fafafa; }
+.shot-item:active { background: #f3f4f6; }
+.shot-item.done .shot-text-main { color: #9ca3af; text-decoration: line-through; }
+
+.shot-num { font-size: 11px; font-weight: 700; color: #bbb; width: 18px; flex-shrink: 0; margin-top: 2px; text-align: right; }
+.shot-item.star-shot .shot-num { color: #f59e0b; }
+
+.checkbox-box { width: 22px; height: 22px; border-radius: 6px; border: 2px solid #d1d5db; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; background: white; }
+.shot-item.done .checkbox-box { background: #22c55e; border-color: #22c55e; }
+.shot-item.done .checkbox-box::after { content: '✓'; color: white; font-size: 13px; font-weight: 700; }
+
+.shot-content { flex: 1; }
+.shot-text-main { font-size: 13.5px; line-height: 1.4; color: #374151; }
+.shot-desc { font-size: 11.5px; color: #aaa; margin-top: 2px; line-height: 1.3; }
+
+.abbinare { padding: 7px 14px 10px; font-size: 11.5px; color: #888; border-top: 1px dashed #f0f0f0; }
+.abbinare strong { color: #555; }
+
+.tip-box { margin: 4px 14px 10px; background: #fffbeb; border-left: 3px solid #f59e0b; border-radius: 0 8px 8px 0; padding: 8px 10px; font-size: 12px; color: #92400e; line-height: 1.5; }
+.tip-box strong { display: block; margin-bottom: 3px; }
+
+.reset-btn { display: block; margin: 20px auto 0; background: none; border: 1px solid #e5e7eb; color: #9ca3af; font-size: 12px; border-radius: 20px; padding: 7px 18px; cursor: pointer; }
+.reset-btn:hover { border-color: #f87171; color: #ef4444; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="brand">BIG ONE OUTDOOR</div>
+      <div class="title">Shooting List — Livigno</div>
+    </div>
+    <div style="text-align:right;margin-top:2px">
+      <div><span class="sync-dot" id="syncDot"></span><span class="sync-label" id="syncLabel">Connessione...</span></div>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
+  <div class="progress-text" id="progressText">Caricamento...</div>
+</div>
+
+<div class="content">
+
+  <div class="stats-bar">
+    <div class="stat-box"><div class="stat-num">11</div><div class="stat-label">Prodotti</div></div>
+    <div class="stat-box"><div class="stat-num" id="statDone">0</div><div class="stat-label">Foto fatte</div></div>
+    <div class="stat-box"><div class="stat-num">67</div><div class="stat-label">Scatti tot.</div></div>
+  </div>
+
+  <!-- NUOVA COLLEZIONE -->
+  <div class="section-label">⭐ Nuova Collezione — Prima Priorità</div>
+
+  <div class="product-card new-coll" id="card-ts">
+    <div class="product-header" onclick="toggleCard('ts')">
+      <div class="product-avatar">TS</div>
+      <div class="product-info"><div class="product-name">T-shirt grafica — bianca</div><div class="product-sub">Casual/streetwear · logo oval + stampa retro</div></div>
+      <div class="product-counter" id="cnt-ts">0/6</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-ts">
+      <div class="shot-item" data-id="ts1" onclick="toggle(this)"><div class="shot-num">1</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Retro protagonista — schiena, t-shirt tesa, grafica del pesce in piena luce naturale, sfondo verde/acqua</div><div class="shot-desc">Shot chiave del lancio. Grafica nitida e leggibile.</div></div></div>
+      <div class="shot-item" data-id="ts2" onclick="toggle(this)"><div class="shot-num">2</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Frontale lifestyle — rilassato, sguardo fuori campo, logo oval sul petto, BG naturalistico sfocato</div><div class="shot-desc">Shot pulito per feed Instagram.</div></div></div>
+      <div class="shot-item" data-id="ts3" onclick="toggle(this)"><div class="shot-num">3</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio logo petto — zoom logo oval BIG ONE, luce laterale per far emergere il dettaglio</div><div class="shot-desc">Per carosello/stories. Evidenzia la cura nel dettaglio.</div></div></div>
+      <div class="shot-item" data-id="ts4" onclick="toggle(this)"><div class="shot-num">4</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio stampa retro — macro sulla bocca aperta del pesce in primo piano</div><div class="shot-desc">Shot editoriale ravvicinato. Comunica l'energia della grafica.</div></div></div>
+      <div class="shot-item" data-id="ts5" onclick="toggle(this)"><div class="shot-num">5</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Azione casual — seduto sul bordo di una barca/pontile, gambe a penzoloni, canna di fianco</div><div class="shot-desc">Lifestyle puro. Spontaneo, non in posa.</div></div></div>
+      <div class="shot-item" data-id="ts6" onclick="toggle(this)"><div class="shot-num">6</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Tre quarti di schiena in movimento — si gira verso la camera, stampa retro visibile</div><div class="shot-desc">Shot dinamico per Reels.</div></div></div>
+      <div class="abbinare"><strong>Abbinare con:</strong> Snapback FTCZ · Occhiali ORBIT · Borse porta esche come prop</div>
+    </div>
+  </div>
+
+  <div class="product-card new-coll" id="card-fe">
+    <div class="product-header" onclick="toggleCard('fe')">
+      <div class="product-avatar">FE</div>
+      <div class="product-info"><div class="product-name">Felpa con cappuccio — marrone/mocha</div><div class="product-sub">Casual/streetwear · logo ricamato + stampa retro</div></div>
+      <div class="product-counter" id="cnt-fe">0/6</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-fe">
+      <div class="shot-item" data-id="fe1" onclick="toggle(this)"><div class="shot-num">1</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Retro con cappuccio alzato — schiena, stampa retro in piena evidenza, shot da dietro leggermente dall'alto</div><div class="shot-desc">Shot chiave felpa. Il cappuccio incornicia la grafica.</div></div></div>
+      <div class="shot-item" data-id="fe2" onclick="toggle(this)"><div class="shot-num">2</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Frontale con cappuccio giù — in piedi, mani in tasca canguro, luce golden hour</div><div class="shot-desc">Il marrone si abbina ai toni caldi della golden hour.</div></div></div>
+      <div class="shot-item" data-id="fe3" onclick="toggle(this)"><div class="shot-num">3</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio logo ricamato — macro sul logo oval BIG ONE, texture del ricamo in rilievo</div><div class="shot-desc">Comunica premium rispetto alla stampa sulla t-shirt.</div></div></div>
+      <div class="shot-item" data-id="fe4" onclick="toggle(this)"><div class="shot-num">4</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio tasca canguro — mani nella tasca, tessuto in bella evidenza, taglio dal petto in giù</div><div class="shot-desc">Shot texture e comfort. Ottimo per stories 'feel' del prodotto.</div></div></div>
+      <div class="shot-item" data-id="fe5" onclick="toggle(this)"><div class="shot-num">5</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Mattina presto in riva — cappuccio alzato, vapore sull'acqua sullo sfondo, atmosfera rarefatta</div><div class="shot-desc">Shot emozionale fortissimo. Potenziale virale su Reels.</div></div></div>
+      <div class="shot-item" data-id="fe6" onclick="toggle(this)"><div class="shot-num">6</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Ritratto ravvicinato — dal petto in su, cappuccio alzato, sguardo laterale verso l'acqua</div><div class="shot-desc">Editoriale/misterioso. Immagine di lancio o teaser.</div></div></div>
+      <div class="abbinare"><strong>Abbinare con:</strong> Snapback FTCZ · Occhiali ORBIT · Fodero Rod Glove come prop</div>
+    </div>
+  </div>
+
+  <div class="product-card new-coll" id="card-sc">
+    <div class="product-header" onclick="toggleCard('sc')">
+      <div class="product-avatar">★</div>
+      <div class="product-info"><div class="product-name">Scatti collettivi — nuova collezione</div><div class="product-sub">Drop coordinato t-shirt + felpa · hero shots</div></div>
+      <div class="product-counter" id="cnt-sc">0/3</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-sc">
+      <div class="shot-item star-shot" data-id="sc1" onclick="toggle(this)"><div class="shot-num">★</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Due modelli, stesso spot — uno con t-shirt bianca, uno con felpa marrone, entrambi di schiena, grafiche retro in parallelo</div><div class="shot-desc">Shot lancio nuova collezione. Bianco e marrone si valorizzano a vicenda.</div></div></div>
+      <div class="shot-item star-shot" data-id="sc2" onclick="toggle(this)"><div class="shot-num">★</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Flat lay outdoor — t-shirt e felpa affiancate su roccia/legno, retro verso l'alto, grafica visibile</div><div class="shot-desc">Shot prodotto contestualizzato. Aggiungere esche o props BIG ONE intorno.</div></div></div>
+      <div class="shot-item star-shot" data-id="sc3" onclick="toggle(this)"><div class="shot-num">★</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Teaser grafica — solo la bocca aperta del pesce nella stampa, altissima risoluzione, sfondo neutro</div><div class="shot-desc">Shot pre-lancio. Crea curiosità senza rivelare il prodotto.</div></div></div>
+      <div class="tip-box"><strong>💡 Tip nuova collezione</strong>T-shirt e felpa hanno un'anima più streetwear. Valutare un secondo modello con stile urban/giovane, o cambiare location per alcuni scatti (ponte, barca) per differenziare le due anime del brand.</div>
+    </div>
+  </div>
+
+  <!-- LINEA HELIOPHOBIC -->
+  <div class="section-label">🔵 Linea Heliophobic — Protezione Solare UPF50</div>
+
+  <div class="product-card helio" id="card-mg">
+    <div class="product-header" onclick="toggleCard('mg')">
+      <div class="product-avatar">T</div>
+      <div class="product-info"><div class="product-name">Maglia protezione solare UPF50 — DARSA</div><div class="product-sub">T-shirt tecnica · focus su fit e tecnologia</div></div>
+      <div class="product-counter" id="cnt-mg">0/5</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-mg">
+      <div class="shot-item" data-id="mg1" onclick="toggle(this)"><div class="shot-num">1</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Frontale intero — di fronte con canna in mano, acqua sfocata in background</div><div class="shot-desc">Evidenzia logo e taglio. Luce laterale per far risaltare il tessuto tecnico.</div></div></div>
+      <div class="shot-item" data-id="mg2" onclick="toggle(this)"><div class="shot-num">2</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Tre quarti di schiena — lancia la lenza verso il fiume, movimento leggero</div><div class="shot-desc">Mostra fit posteriore e ampiezza di movimento. Ideale per Reels.</div></div></div>
+      <div class="shot-item" data-id="mg3" onclick="toggle(this)"><div class="shot-num">3</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio tessuto — zoom su manica o spalla con luce radente per evidenziare texture UPF50</div><div class="shot-desc">Shot educativo: comunica la tecnologia del tessuto.</div></div></div>
+      <div class="shot-item" data-id="mg4" onclick="toggle(this)"><div class="shot-num">4</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Lifestyle — seduto su una roccia, braccio appoggiato al ginocchio, sguardo sull'acqua</div><div class="shot-desc">Momento di pausa autentico. Tono cinematico.</div></div></div>
+      <div class="shot-item" data-id="mg5" onclick="toggle(this)"><div class="shot-num">5</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Verticale stretto Reel/Story — cammina lungo la riva verso la camera</div><div class="shot-desc">Opening shot ideale per un video clip.</div></div></div>
+      <div class="abbinare"><strong>Abbinare con:</strong> Leggings DARSA · Buffer DARSA · Snapback FTCZ</div>
+    </div>
+  </div>
+
+  <div class="product-card helio" id="card-lg">
+    <div class="product-header" onclick="toggleCard('lg')">
+      <div class="product-avatar">L</div>
+      <div class="product-info"><div class="product-name">Leggings protezione solare UPF50 — DARSA</div><div class="product-sub">Pantaloni tecnici · focus su fit e funzionalità</div></div>
+      <div class="product-counter" id="cnt-lg">0/4</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-lg">
+      <div class="shot-item" data-id="lg1" onclick="toggle(this)"><div class="shot-num">1</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Pieno corpo — in piedi sulla riva, acqua alla caviglia o stivali da pesca, verticale</div><div class="shot-desc">Mostra il full outfit e la lunghezza del legging.</div></div></div>
+      <div class="shot-item" data-id="lg2" onclick="toggle(this)"><div class="shot-num">2</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio gambe — dalla vita in giù, modello su terreno naturale (ghiaia, erba, rocce)</div><div class="shot-desc">Valorizza fit e vestibilità del tessuto.</div></div></div>
+      <div class="shot-item" data-id="lg3" onclick="toggle(this)"><div class="shot-num">3</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Azione — si abbassa per afferrare qualcosa, movimento naturale</div><div class="shot-desc">Dimostra elasticità e libertà di movimento.</div></div></div>
+      <div class="shot-item" data-id="lg4" onclick="toggle(this)"><div class="shot-num">4</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Ritratto ambientato — guarda lontano con paesaggio naturale alle spalle</div><div class="shot-desc">Shot emozionale. Ottimo per caption motivazionale.</div></div></div>
+    </div>
+  </div>
+
+  <div class="product-card helio" id="card-bf">
+    <div class="product-header" onclick="toggleCard('bf')">
+      <div class="product-avatar">B</div>
+      <div class="product-info"><div class="product-name">Buffer protezione solare UPF50 — DARSA</div><div class="product-sub">Accessorio · molti modi di indossarlo</div></div>
+      <div class="product-counter" id="cnt-bf">0/4</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-bf">
+      <div class="shot-item" data-id="bf1" onclick="toggle(this)"><div class="shot-num">1</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Indossato al collo — di profilo, buffer sul collo/mento, canna in mano, sfondo acqua</div><div class="shot-desc">Posizione più naturale durante la pesca.</div></div></div>
+      <div class="shot-item" data-id="bf2" onclick="toggle(this)"><div class="shot-num">2</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Sul viso (semi-maschera) — buffer a coprire il naso, visiera abbassata, shot contro-luce</div><div class="shot-desc">Comunica protezione solare totale.</div></div></div>
+      <div class="shot-item" data-id="bf3" onclick="toggle(this)"><div class="shot-num">3</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">In mano / dettaglio — mano che tiene il buffer aperto, logo visibile</div><div class="shot-desc">Shot prodotto per stories/carousel.</div></div></div>
+      <div class="shot-item" data-id="bf4" onclick="toggle(this)"><div class="shot-num">4</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Ritratto ravvicinato — volto con buffer al collo, espressione concentrata, bokeh verde/blu</div><div class="shot-desc">Lifestyle. Ottimo per carosello 'come indossarlo'.</div></div></div>
+    </div>
+  </div>
+
+  <div class="product-card helio" id="card-az">
+    <div class="product-header" onclick="toggleCard('az')">
+      <div class="product-avatar">H</div>
+      <div class="product-info"><div class="product-name">Maglia cappuccio UPF50 — AMAZZONIA</div><div class="product-sub">Hoodie tecnico · protezione integrale testa/collo</div></div>
+      <div class="product-counter" id="cnt-az">0/5</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-az">
+      <div class="shot-item" data-id="az1" onclick="toggle(this)"><div class="shot-num">1</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Cappuccio alzato — tre quarti, piena luce solare, canna in mano</div><div class="shot-desc">Shot chiave: dimostrare la protezione totale della testa.</div></div></div>
+      <div class="shot-item" data-id="az2" onclick="toggle(this)"><div class="shot-num">2</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Cappuccio abbassato — stesso modello, doppia usabilità del capo</div><div class="shot-desc">Mostrare versatilità con due scatti comparativi.</div></div></div>
+      <div class="shot-item" data-id="az3" onclick="toggle(this)"><div class="shot-num">3</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Azione di pesca — recupera la lenza in piena luce, cappuccio alzato</div><div class="shot-desc">Contesto d'uso reale. Ideale per Reels/TikTok.</div></div></div>
+      <div class="shot-item" data-id="az4" onclick="toggle(this)"><div class="shot-num">4</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio cappuccio — retro con logo/patch, vegetazione sfocata in background</div><div class="shot-desc">Shot prodotto in contesto naturale.</div></div></div>
+      <div class="shot-item" data-id="az5" onclick="toggle(this)"><div class="shot-num">5</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Silhouette controluce — contro il sole o il riflesso dell'acqua, cappuccio alzato</div><div class="shot-desc">Shot emotivo per caption di brand.</div></div></div>
+    </div>
+  </div>
+
+  <!-- CAPPELLINO -->
+  <div class="section-label">🧢 Cappellino</div>
+
+  <div class="product-card cap" id="card-sn">
+    <div class="product-header" onclick="toggleCard('sn')">
+      <div class="product-avatar">C</div>
+      <div class="product-info"><div class="product-name">Snapback FTCZ</div><div class="product-sub">Cappellino · accessorio lifestyle + tecnico</div></div>
+      <div class="product-counter" id="cnt-sn">0/5</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-sn">
+      <div class="shot-item" data-id="sn1" onclick="toggle(this)"><div class="shot-num">1</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Ritratto frontale — visiera dritta, sguardo in camera o fuori campo, sfondo bokeh naturale</div><div class="shot-desc">Shot classico headwear. Luce naturale morbida dal lato.</div></div></div>
+      <div class="shot-item" data-id="sn2" onclick="toggle(this)"><div class="shot-num">2</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Profilo — logo laterale visibile, sguardo verso l'acqua</div><div class="shot-desc">Mostrare logo e forma del cappellino.</div></div></div>
+      <div class="shot-item" data-id="sn3" onclick="toggle(this)"><div class="shot-num">3</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dal basso verso l'alto — angolazione worm's eye lieve, cielo/alberi in background</div><div class="shot-desc">Angolo dinamico, ottimo per stories verticali.</div></div></div>
+      <div class="shot-item" data-id="sn4" onclick="toggle(this)"><div class="shot-num">4</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio patch/logo — macro sul fronte del cap, tesa o logo posteriore</div><div class="shot-desc">Shot prodotto per carosello.</div></div></div>
+      <div class="shot-item" data-id="sn5" onclick="toggle(this)"><div class="shot-num">5</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Outfit completo — cappellino abbinato all'intero look da pesca, shot full body</div><div class="shot-desc">Per mostrare la coerenza del brand nell'outfit.</div></div></div>
+    </div>
+  </div>
+
+  <!-- OCCHIALI -->
+  <div class="section-label">🕶 Occhiali da Sole</div>
+
+  <div class="product-card occhiali" id="card-or">
+    <div class="product-header" onclick="toggleCard('or')">
+      <div class="product-avatar">O</div>
+      <div class="product-info"><div class="product-name">Occhiali da sole ORBIT — lente polarizzata</div><div class="product-sub">Accessorio tecnico · anti-riflesso acqua</div></div>
+      <div class="product-counter" id="cnt-or">0/6</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-or">
+      <div class="shot-item" data-id="or1" onclick="toggle(this)"><div class="shot-num">1</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Ritratto lifestyle — tre quarti, occhiali indossati, sguardo sull'acqua, luce laterale sulla lente</div><div class="shot-desc">Shot principale. Abbinare a Snapback FTCZ e maglia DARSA.</div></div></div>
+      <div class="shot-item" data-id="or2" onclick="toggle(this)"><div class="shot-num">2</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">POV del pescatore — camera in posizione degli occhi: occhiali in basso, acqua del fiume a fuoco</div><div class="shot-desc">Comunica il vantaggio della polarizzazione. Ottimo per Reels.</div></div></div>
+      <div class="shot-item" data-id="or3" onclick="toggle(this)"><div class="shot-num">3</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio frame e lente — macro con acqua sfocata in background, luce attraverso la lente</div><div class="shot-desc">Per mostrare la tinta della lente polarizzata.</div></div></div>
+      <div class="shot-item" data-id="or4" onclick="toggle(this)"><div class="shot-num">4</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Still life in contesto — occhiali appoggiati su roccia bagnata o legno vicino all'acqua</div><div class="shot-desc">Shot prodotto senza modello. Ideale per carosello.</div></div></div>
+      <div class="shot-item" data-id="or5" onclick="toggle(this)"><div class="shot-num">5</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Confronto riflesso acqua — due shot: senza occhiali (riflesso) e con occhiali (acqua trasparente)</div><div class="shot-desc">Shot educativo per Reel 'perché scegliere la lente polarizzata'.</div></div></div>
+      <div class="shot-item" data-id="or6" onclick="toggle(this)"><div class="shot-num">6</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Full outfit — occhiali + cappellino + maglia durante il lancio della lenza</div><div class="shot-desc">Cross-product naturale. Integra gli occhiali nel look BIG ONE.</div></div></div>
+      <div class="tip-box"><strong>💡 Tip fotografico</strong>Con gli occhiali polarizzati la golden hour crea riflessi dorati sulle lenti. Pianifica gli scatti 1 e 3 in queste fasce orarie. Evitare il flash diretto.</div>
+    </div>
+  </div>
+
+  <!-- ACCESSORI -->
+  <div class="section-label">🎒 Accessori — Borse e Fodero</div>
+
+  <div class="product-card accessori" id="card-la">
+    <div class="product-header" onclick="toggleCard('la')">
+      <div class="product-avatar">BG</div>
+      <div class="product-info"><div class="product-name">Borsa porta esche — LAMBRO</div><div class="product-sub">Borsa organizer · in uso sul campo</div></div>
+      <div class="product-counter" id="cnt-la">0/4</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-la">
+      <div class="shot-item" data-id="la1" onclick="toggle(this)"><div class="shot-num">1</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Still life in contesto — borsa aperta su roccia/tronco, esche colorate disposte fuori</div><div class="shot-desc">Sfondo naturale, luce laterale. Niente sfondo bianco.</div></div></div>
+      <div class="shot-item" data-id="la2" onclick="toggle(this)"><div class="shot-num">2</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Modello che apre la borsa — mani in primo piano che recuperano un'esca, borsa sull'erba o riva</div><div class="shot-desc">Shot narrativo: il momento della scelta dell'esca.</div></div></div>
+      <div class="shot-item" data-id="la3" onclick="toggle(this)"><div class="shot-num">3</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio chiusura/logo — zoom su zip, maniglia o patch del brand</div><div class="shot-desc">Per carosello prodotto.</div></div></div>
+      <div class="shot-item" data-id="la4" onclick="toggle(this)"><div class="shot-num">4</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Borsa indossata a tracolla — modello di spalle che cammina lungo la riva</div><div class="shot-desc">Mostrare praticità e portabilità.</div></div></div>
+      <div class="tip-box"><strong>💡 Tip</strong>Usare 4-5 esche colorate diverse come props vicino alla borsa: aggiungono colore e contesto d'uso senza sembrare uno spot.</div>
+    </div>
+  </div>
+
+  <div class="product-card accessori" id="card-tb">
+    <div class="product-header" onclick="toggleCard('tb')">
+      <div class="product-avatar">TB</div>
+      <div class="product-info"><div class="product-name">Sacca porta esche — TACKLE BOX</div><div class="product-sub">Sacca organizer · capacità e organizzazione</div></div>
+      <div class="product-counter" id="cnt-tb">0/4</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-tb">
+      <div class="shot-item" data-id="tb1" onclick="toggle(this)"><div class="shot-num">1</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Aperta e organizzata — sacca aperta con scomparti visibili, esche ordinate, superficie naturale</div><div class="shot-desc">Comunica organizzazione e capienza. Luce frontale morbida.</div></div></div>
+      <div class="shot-item" data-id="tb2" onclick="toggle(this)"><div class="shot-num">2</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Affiancata a LAMBRO — le due borse come sistema completo, esche tra di esse</div><div class="shot-desc">Shot cross-product: incentiva l'acquisto del kit completo.</div></div></div>
+      <div class="shot-item" data-id="tb3" onclick="toggle(this)"><div class="shot-num">3</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio interno — primo piano sugli scomparti con esche di vari colori ben sistemate</div><div class="shot-desc">Ottimo per caption 'zero disordine in riva'.</div></div></div>
+      <div class="shot-item" data-id="tb4" onclick="toggle(this)"><div class="shot-num">4</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Modello che la porta — piedi e parte inferiore del corpo, sacca in mano lungo la riva</div><div class="shot-desc">Shot camminata, dinamico, per stories.</div></div></div>
+    </div>
+  </div>
+
+  <div class="product-card accessori" id="card-rg">
+    <div class="product-header" onclick="toggleCard('rg')">
+      <div class="product-avatar">RG</div>
+      <div class="product-info"><div class="product-name">Fodero portacanna — ROD GLOVE</div><div class="product-sub">Accessorio protettivo · nylon spalmato · made in Italy</div></div>
+      <div class="product-counter" id="cnt-rg">0/5</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-rg">
+      <div class="shot-item" data-id="rg1" onclick="toggle(this)"><div class="shot-num">1</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Infila la canna nel fodero — mani in primo piano, gesto lento e preciso</div><div class="shot-desc">Racconta il prodotto in uso. Perfetto per Reel 'come si usa'.</div></div></div>
+      <div class="shot-item" data-id="rg2" onclick="toggle(this)"><div class="shot-num">2</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Canna nel fodero appoggiata su roccia — acqua e vegetazione in background</div><div class="shot-desc">Still life in contesto naturale, senza modello.</div></div></div>
+      <div class="shot-item" data-id="rg3" onclick="toggle(this)"><div class="shot-num">3</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Dettaglio cordino elastico e patch — macro su sistema di chiusura e logo cucito</div><div class="shot-desc">Comunica qualità costruttiva made in Italy.</div></div></div>
+      <div class="shot-item" data-id="rg4" onclick="toggle(this)"><div class="shot-num">4</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Cammina con la canna in spalla nel fodero — shot di fianco, lungo la riva</div><div class="shot-desc">Mostra come si trasporta comodamente.</div></div></div>
+      <div class="shot-item" data-id="rg5" onclick="toggle(this)"><div class="shot-num">5</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Confronto apertura/chiusura — due fotogrammi: fodero chiuso e aperto, stesso sfondo naturale</div><div class="shot-desc">Ideale per carosello o grafica 'prima e dopo'.</div></div></div>
+    </div>
+  </div>
+
+  <!-- HERO SHOTS -->
+  <div class="section-label">🏆 Scatti Collettivi di Brand</div>
+
+  <div class="product-card hero" id="card-hs">
+    <div class="product-header" onclick="toggleCard('hs')">
+      <div class="product-avatar">★</div>
+      <div class="product-info"><div class="product-name">Hero shots — tutti i prodotti</div><div class="product-sub">Brand identity · social media</div></div>
+      <div class="product-counter" id="cnt-hs">0/3</div><div class="chevron">▼</div>
+    </div>
+    <div class="shots-list" id="shots-hs">
+      <div class="shot-item star-shot" data-id="hs1" onclick="toggle(this)"><div class="shot-num">★</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Setup completo sulla riva — tutti i prodotti su roccia/erba con la canna, composizione top-down leggermente inclinata</div><div class="shot-desc">Shot famiglia prodotti. Per bio/highlights Instagram.</div></div></div>
+      <div class="shot-item star-shot" data-id="hs2" onclick="toggle(this)"><div class="shot-num">★</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Modello con outfit completo DARSA + Buffer + Snapback + borse — intero look da pescatore BIG ONE, full body dall'alto</div><div class="shot-desc">Hero shot della collezione.</div></div></div>
+      <div class="shot-item star-shot" data-id="hs3" onclick="toggle(this)"><div class="shot-num">★</div><div class="checkbox-box"></div><div class="shot-content"><div class="shot-text-main">Fine giornata — modello seduto con tutto il kit, guarda il tramonto sull'acqua, silhouette o semi-silhouette</div><div class="shot-desc">Shot emozionale per caption di brand. Non mostrare i prodotti, farli intuire.</div></div></div>
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="resetAll()">🗑 Reset tutte le spunte</button>
+
+</div>
+
+<script>
+const FIREBASE_URL = 'https://calendario-mattia-44023-default-rtdb.europe-west1.firebasedatabase.app/shooting-livigno.json';
+
+const CARDS = { ts:6, fe:6, sc:3, mg:5, lg:4, bf:4, az:5, sn:5, or:6, la:4, tb:4, rg:5, hs:3 };
+
+let checks = {};
+
+async function loadChecks() {
+  const res = await fetch(FIREBASE_URL);
+  const data = await res.json();
+  checks = data || {};
+}
+
+async function saveChecks() {
+  await fetch(FIREBASE_URL, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(checks)
+  });
+}
+
+function toggle(item) {
+  const id = item.getAttribute('data-id');
+  const isDone = item.classList.contains('done');
+  if (isDone) { item.classList.remove('done'); checks[id] = false; }
+  else { item.classList.add('done'); checks[id] = true; }
+  updateAll();
+  saveChecks();
+}
+
+function toggleCard(key) {
+  const shots = document.getElementById('shots-' + key);
+  const card = document.getElementById('card-' + key);
+  shots.classList.toggle('hidden');
+  card.classList.toggle('collapsed');
+}
+
+function applyChecks() {
+  document.querySelectorAll('.shot-item').forEach(item => {
+    const id = item.getAttribute('data-id');
+    if (checks[id]) item.classList.add('done');
+    else item.classList.remove('done');
+  });
+}
+
+function updateAll() {
+  Object.keys(CARDS).forEach(key => {
+    const total = CARDS[key];
+    let done = 0;
+    for (let i = 1; i <= total; i++) { if (checks[key + i]) done++; }
+    const cnt = document.getElementById('cnt-' + key);
+    cnt.textContent = done + '/' + total;
+    cnt.classList.toggle('all-done', done === total);
+  });
+
+  const allItems = document.querySelectorAll('.shot-item');
+  const done = document.querySelectorAll('.shot-item.done').length;
+  const total = allItems.length;
+  const pct = total > 0 ? Math.round(done / total * 100) : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = done + ' / ' + total + ' foto completate (' + pct + '%)';
+  document.getElementById('statDone').textContent = done;
+}
+
+function setSyncStatus(ok) {
+  document.getElementById('syncDot').style.background = ok ? '#22c55e' : '#ef4444';
+  document.getElementById('syncLabel').textContent = ok ? 'Sincronizzato' : 'Offline';
+}
+
+async function resetAll() {
+  if (!confirm('Resettare tutte le spunte?')) return;
+  checks = {};
+  applyChecks();
+  updateAll();
+  await saveChecks();
+}
+
+(async () => {
+  try {
+    await loadChecks();
+    applyChecks();
+    updateAll();
+    setSyncStatus(true);
+  } catch(e) {
+    setSyncStatus(false);
+    updateAll();
+  }
+  setInterval(async () => {
+    try {
+      await loadChecks();
+      applyChecks();
+      updateAll();
+      setSyncStatus(true);
+    } catch(e) { setSyncStatus(false); }
+  }, 10000);
+})();
+</script>
+</body>
+</html>
